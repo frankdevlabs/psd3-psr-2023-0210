@@ -1,0 +1,293 @@
+# ============================================================================
+# tracker.yaml — the SINGLE source of truth for this tracker's file identity.
+#
+# This is the one place that says *which* EU file(s) this repo follows. Everything
+# else (CLAUDE.md, README.md, STATUS.md, the skills' scope checks) reads from here.
+#
+# This tracker follows TWO files as one subject: 2023/0210 (COD), the Payment
+# Services Regulation (PSR), and 2023/0209 (COD), the third Payment Services
+# Directive (PSD3). They were proposed, negotiated and signed together.
+# The daily routine's prompt (~/law-tracker/prompt-psr.md) mirrors the watchlist
+# below: change both together.
+# ============================================================================
+
+# --- Identity ---------------------------------------------------------------
+file_id: "2023/0210 (COD) and 2023/0209 (COD)"   # PSR and PSD3
+short_name: "PSD3 and Payment Services Regulation (PSR)"
+strand: "payments in the EU — fraud and refunds, name check, open banking, strong authentication, licences and safeguarding for payment institutions, e-money, access to bank accounts and cash, and the technical standards and national law that follow"
+
+# The adopted acts. Signed, but not in the Official Journal yet: numbers and dates
+# are null until publication. Fill them in then (docs/reporting-standard.md).
+adopted:
+  id: null                                # PSR: Regulation (EU) 2026/… or 2027/…
+  directive_id: null                      # PSD3: Directive (EU) 2026/… or 2027/…
+  date: "2026-12-16"                      # signature; PE-CONS 73/26 (PSR) and PE-CONS 72/26 (PSD3)
+  in_force: null                          # day 20 after publication
+  applies: null                           # 21 months after entry into force; Articles 51 and 58 PSR after 27 months
+  eli: null
+
+proposal:
+  id: "COM(2023) 367"                     # PSR; Commission proposal id (without "final")
+  date: "2023-06-28"                      # ISO
+  swd: "SWD(2023) 231"                    # impact assessment for both files
+  celex: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52023PC0367"
+  oeil: "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2023/0210(COD)"
+
+proposal_directive:
+  id: "COM(2023) 366"                     # PSD3
+  date: "2023-06-28"
+  swd: "SWD(2023) 231"
+  celex: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52023PC0366"
+  oeil: "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2023/0209(COD)"
+
+# Files that are easy to confuse with these and must NOT be tracked here.
+# Drives the scope-guard text in CLAUDE.md/README and the skills' scope rule.
+keep_apart:
+  - file_id: "2023/0205 (COD)"
+    note: "Financial data access (FiDA), COM(2023) 360 — proposed on the same day, own procedure and own tracker. In scope here ONLY if its text changes a PSR or PSD3 article"
+  - file_id: "2023/0212 (COD)"
+    note: "Digital euro — own procedure. News on 'payments' often means this file"
+  - file_id: "2023/0208 (COD)"
+    note: "Legal tender of euro cash — own procedure"
+  - file_id: "Regulation (EU) 2024/886"
+    note: "Instant payments — in force; in scope here ONLY for the name check, which the PSR extends"
+  - file_id: "Regulation (EU) 2023/1114"
+    note: "MiCA — not tracked here, except where PSD3 amends it and for payments with e-money tokens"
+  - file_id: "Regulation (EU) 2022/2554"
+    note: "DORA — tracked in the sibling repo dora-2022-2554. Incident reports of payment companies fall under DORA"
+  - file_id: "2020/0361 (COD)"
+    note: "Digital Services Act, Regulation (EU) 2022/2065 — tracked in the sibling repo dsa-2022-2065. In scope here ONLY where the PSR uses it for the liability of platforms"
+  - file_id: "2020/0374 (COD)"
+    note: "Digital Markets Act, Regulation (EU) 2022/1925 — tracked in the sibling repo dma-2022-1925"
+  - file_id: "Regulation (EU) 2024/1624"
+    note: "AMLR — tracked in the sibling repo aml-package-2024"
+  - file_id: "Directive (EU) 2015/2366"
+    note: "PSD2 — the current law; followed here ONLY as the law that is replaced and for the transition"
+
+legal_bases: ["Article 53 TFEU", "Article 114 TFEU"]   # PSD3: 53 and 114; PSR: 114
+
+# The two acts, and the law they replace. Amended acts: docs/instruments/.
+instruments:
+  - { name: "Payment Services Regulation (PSR)", celex: null }
+  - { name: "Third Payment Services Directive (PSD3)", celex: null }
+  - { name: "PSD2 (repealed by PSD3)", celex: "2015/2366" }
+  - { name: "E-money Directive (repealed by PSD3)", celex: "2009/110" }
+
+# The operative-text file set under extracts/. Each act is split by subject:
+# PSR_<slice>.md and PSD3_<slice>.md in extracts/adopted/. The Commission proposals
+# (COM-2023-367, COM-2023-366) and Parliament's first reading (P9-TA-2024-0298, -0297)
+# have the same slices with their own article numbers.
+extract_slices:
+  # PSR
+  - general-art1-3
+  - information-art4-26
+  - charges-e-money-art27-30
+  - access-art31-33
+  - open-banking-art34-49
+  - authorisation-liability-art50-66
+  - execution-art67-83
+  - data-fraud-monitoring-art84-90
+  - authentication-art91-97
+  - enforcement-art98-114
+  - final-provisions-art115-124
+  # PSD3
+  - general-art1-2
+  - authorisation-art3-18
+  - agents-outsourcing-art19-22
+  - supervision-art23-32
+  - exemptions-art33-38
+  - final-provisions-art39-51
+  # both
+  - recitals
+  - annex                                 # PSR: annex; PSD3: annexes
+
+# The negotiation is closed. Kept for the skills; the actors that matter now are
+# in STATUS.md "Where each institution stands".
+co_legislators:
+  council:
+    config: "closed — position at first reading 29 October 2026, acts signed 16 December 2026"
+  parliament:
+    committees_responsible: ["ECON"]       # closed — second reading 15 December 2026
+    committees_opinion: []
+
+advisory_bodies: ["EBA", "ECB", "EDPB", "EDPS", "EESC"]
+
+# ============================================================================
+# Watchlist — the sources the daily tracker monitors. Consumed by
+# .claude/skills/resolve-tracker-issue (tracker_issues.py joins each flagged
+# source to its `affects` surfaces). IDs are stable: never reuse a retired one.
+# Not watched: DNB. Its news pages load their links by script, so a check cannot
+# read them; the Dutch payments association (T2-01) reports on DNB guidance.
+# ============================================================================
+watchlist:
+  sources:
+    # --- Tier 1: institutional ---------------------------------------------
+    T1-01:
+      tier: T1
+      kind: institutional
+      label: "EU law database (Cellar) — every document in the two procedures 2023/0209 and 2023/0210"
+      url: "https://publications.europa.eu/webapi/rdf/sparql?format=text%2Fcsv&query=PREFIX%20cdm%3A%20%3Chttp%3A%2F%2Fpublications.europa.eu%2Fontology%2Fcdm%23%3E%20SELECT%20DISTINCT%20%3Fc%20%3Fd%20WHERE%20%7B%20VALUES%20%3Fpc%20%7B%20%3Chttp%3A%2F%2Fpublications.europa.eu%2Fresource%2Fcelex%2F52023PC0366%3E%20%3Chttp%3A%2F%2Fpublications.europa.eu%2Fresource%2Fcelex%2F52023PC0367%3E%20%7D%20%3Fpr%20owl%3AsameAs%20%3Fpc%20.%20%3Fds%20cdm%3Adossier_contains_work%20%3Fpr%20%3B%20cdm%3Adossier_contains_work%20%3Fw%20.%20%3Fw%20cdm%3Aresource_legal_id_celex%20%3Fc%20.%20OPTIONAL%20%7B%20%3Fw%20cdm%3Awork_date_document%20%3Fd%20%7D%20%7D%20ORDER%20BY%20DESC%28%3Fd%29"
+      affects: [extracts/adopted/, extracts/implementation/, sources/README.md, docs/pipeline.md, docs/provisions/transition-application.md, README.md, docs/summary.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        HIGHEST PRIORITY. SPARQL query; returns a CSV with CELEX number and date. Detection is per CELEX number: compare with seen_refs. A number of the form 32026R...., 32026L...., 32027R.... or 32027L.... means that the PSR or PSD3 is in the Official Journal: always a hit, with priority.
+    T1-02:
+      tier: T1
+      kind: institutional
+      label: "EU law database (Cellar) — acts based on, amending, repealing, correcting or consolidating PSD2, the E-money Directive and Delegated Regulation 2018/389"
+      url: "https://publications.europa.eu/webapi/rdf/sparql?format=text%2Fcsv&query=PREFIX%20cdm%3A%20%3Chttp%3A%2F%2Fpublications.europa.eu%2Fontology%2Fcdm%23%3E%20SELECT%20DISTINCT%20%3Fc%20%3Fd%20%3Fp%20WHERE%20%7B%20VALUES%20%3Ftc%20%7B%20%3Chttp%3A%2F%2Fpublications.europa.eu%2Fresource%2Fcelex%2F32015L2366%3E%20%3Chttp%3A%2F%2Fpublications.europa.eu%2Fresource%2Fcelex%2F32009L0110%3E%20%3Chttp%3A%2F%2Fpublications.europa.eu%2Fresource%2Fcelex%2F32018R0389%3E%20%7D%20%3Ft%20owl%3AsameAs%20%3Ftc%20.%20VALUES%20%3Fp%20%7B%20cdm%3Aresource_legal_based_on_resource_legal%20cdm%3Aresource_legal_amends_resource_legal%20cdm%3Aresource_legal_repeals_resource_legal%20cdm%3Aresource_legal_proposes_to_amend_resource_legal%20cdm%3Aresource_legal_corrects_resource_legal%20cdm%3Aact_consolidated_consolidates_resource_legal%20%7D%20%3Fw%20%3Fp%20%3Ft%20%3B%20cdm%3Aresource_legal_id_celex%20%3Fc%20.%20OPTIONAL%20%7B%20%3Fw%20cdm%3Awork_date_document%20%3Fd%20%7D%20%7D%20ORDER%20BY%20DESC%28%3Fd%29"
+      affects: [extracts/adopted/, extracts/implementation/, docs/pipeline.md, docs/instruments/related-instruments.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        SPARQL query on 32015L2366, 32009L0110 and 32018R0389; returns CELEX number, date and relation. The relation 'repeals' shows PSD3 at publication. A corrigendum or a new consolidated version of the old law: record silently, unless it changes an article quoted in this repo.
+    T1-03:
+      tier: T1
+      kind: institutional
+      label: "OEIL — Parliament procedure file 2023/0210(COD), PSR"
+      url: "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2023/0210(COD)"
+      affects: [docs/institutional-positions.md, docs/pipeline.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        Key events and the section with the final act. The entry of the final act with a number and an Official Journal reference is a hit with priority.
+    T1-04:
+      tier: T1
+      kind: institutional
+      label: "OEIL — Parliament procedure file 2023/0209(COD), PSD3"
+      url: "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2023/0209(COD)"
+      affects: [docs/institutional-positions.md, docs/pipeline.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        As T1-03, for the directive.
+    T1-05:
+      tier: T1
+      kind: institutional
+      label: "EBA — RSS of news"
+      url: "https://www.eba.europa.eu/rss.xml"
+      affects: [docs/pipeline.md, extracts/implementation/, docs/provisions/, sources/README.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        HIGH PRIORITY. Hits: a consultation paper, final draft standard, guideline, opinion, roadmap or report on PSD3 or the PSR. Items on PSD2 count only if they stay valid under the new law or change the transition.
+    T1-06:
+      tier: T1
+      kind: institutional
+      label: "EBA — consultations"
+      url: "https://www.eba.europa.eu/publications-and-media/consultations"
+      affects: [docs/pipeline.md, extracts/implementation/, STATUS.md, TIMELINE.md]
+      notes: >-
+        HIGH PRIORITY. A new consultation on a mandate in PSD3 or the PSR is a hit; open its page for the closing date and the draft text.
+    T1-07:
+      tier: T1
+      kind: institutional
+      label: "EBA — payment services and electronic money"
+      url: "https://www.eba.europa.eu/regulation-and-policy/payment-services-and-electronic-money"
+      affects: [docs/pipeline.md, extracts/implementation/, STATUS.md, TIMELINE.md]
+      notes: >-
+        The theme page of the EBA. The roadmap for PSD3 and the PSR can show here.
+    T1-08:
+      tier: T1
+      kind: institutional
+      label: "EDPB — RSS of publications"
+      url: "https://www.edpb.europa.eu/feed/publications_en"
+      affects: [docs/provisions/data-protection.md, docs/provisions/fraud-prevention.md, sources/README.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        The ten newest documents. Hits: guidance, opinion or letter on payment services, on sharing data to stop fraud, or on open banking. Skip opinions on certification and binding corporate rules.
+    T1-09:
+      tier: T1
+      kind: institutional
+      label: "Commission — payment services"
+      url: "https://finance.ec.europa.eu/consumer-finance-and-payments/payment-services/payment-services_en"
+      affects: [docs/pipeline.md, docs/institutional-positions.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        Theme page of DG FISMA with legal texts, questions and reports.
+    T1-10:
+      tier: T1
+      kind: institutional
+      label: "Commission — RSS of news on finance"
+      url: "https://finance.ec.europa.eu/node/2/rss_en"
+      affects: [docs/pipeline.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        Match on payment services, PSD3, PSR, card schemes. The digital euro and financial data access are other files.
+    T1-11:
+      tier: T1
+      kind: institutional
+      label: "Commission — planned acts on payment services (Have your say)"
+      url: "https://ec.europa.eu/info/law/better-regulation/brpapi/searchInitiatives?text=payment%20services&page=0&size=20&language=EN"
+      affects: [docs/pipeline.md, docs/provisions/card-schemes.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        JSON; list in initiativeResultDtoPage.content. Detection per initiative id plus stage plus feedbackEndDate. Known: 13331, 13904 and 13905. Hits: the delegated act on card scheme fees (Article 32(4) PSR) and other acts under the PSR or PSD3.
+    T1-12:
+      tier: T1
+      kind: institutional
+      label: "Officiële bekendmakingen — publications with 'PSD3'"
+      url: "https://zoek.officielebekendmakingen.nl/rss?q=(c.product-area==%22officielepublicaties%22)and(cql.textAndIndexes=%22PSD3%22)&svel=Publicatiedatum&svol=Aflopend"
+      affects: [docs/netherlands.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        Full-text query: Staatsblad, Staatscourant and parliamentary papers. The server sometimes gives 504; try again once. Many hits only mention PSD3; some are about other things with the same letters.
+    T1-13:
+      tier: T1
+      kind: institutional
+      label: "Officiële bekendmakingen — publications with 'betaaldienstenverordening'"
+      url: "https://zoek.officielebekendmakingen.nl/rss?q=(c.product-area==%22officielepublicaties%22)and(cql.textAndIndexes=%22betaaldienstenverordening%22)&svel=Publicatiedatum&svol=Aflopend"
+      affects: [docs/netherlands.md, docs/provisions/impersonation-fraud.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        Full-text query, three results on 31 December 2026. Hits: a bill, a decree, a letter with a position or a date.
+    T1-14:
+      tier: T1
+      kind: institutional
+      label: "Internetconsultatie — the 100 newest consultations"
+      url: "https://www.internetconsultatie.nl/zoeken/resultaat/simple/status/1/100"
+      affects: [docs/netherlands.md, docs/pipeline.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        HIGH PRIORITY. The page cannot be filtered by word; match the titles. Expected here: the Dutch bill for PSD3 and the PSR. None among the newest 655 consultations on 31 December 2026.
+    T1-15:
+      tier: T1
+      kind: institutional
+      label: "AFM — RSS of news for professionals"
+      url: "https://www.afm.nl/nl-nl/rss-feed/nieuws-professionals"
+      affects: [docs/netherlands.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        Hits: guidance or a role of the AFM under the PSR or PSD3. General news on payments is not a hit.
+    T1-16:
+      tier: T1
+      kind: institutional
+      label: "ACM — news"
+      url: "https://www.acm.nl/nl/nieuws"
+      affects: [docs/netherlands.md, docs/provisions/platforms-telecoms.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        Hits: a role, investigation or guidance of the ACM on payment services, access to accounts, card fees, or fraud through telecoms and platforms under the PSR.
+    T1-17:
+      tier: T1
+      kind: institutional
+      label: "Wetgevingskalender — bills and decrees with 'betaaldiensten'"
+      url: "https://wetgevingskalender.overheid.nl/Regeling/ZoekResultaten?tb_zoeken=betaaldiensten"
+      affects: [docs/netherlands.md, docs/pipeline.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        HIGH PRIORITY. The government's list of bills and decrees. Detection per WGK number. Known: WGK006270, WGK007243, WGK007247 and WGK009991, all for older law. A new number is probably the Dutch bill for PSD3 and the PSR.
+    # --- Tier 2: stakeholder / analysis -------------------------------------
+    T2-01:
+      tier: T2
+      kind: stakeholder
+      label: "Betaalvereniging Nederland — RSS"
+      url: "https://www.betaalvereniging.nl/feed/"
+      affects: [docs/stakeholders.md, docs/netherlands.md]
+      notes: >-
+        The Dutch payments association. A lead on Dutch preparation, never a source for a legal claim.
+    T2-02:
+      tier: T2
+      kind: stakeholder
+      label: "European Banking Federation — news"
+      url: "https://ebf.eu/news-insights/news"
+      affects: [docs/stakeholders.md, docs/fault-lines.md]
+      notes: >-
+        Position of the banks. Items under /news-insights/.
+    T2-03:
+      tier: T2
+      kind: stakeholder
+      label: "BEUC — RSS"
+      url: "https://www.beuc.eu/rss.xml"
+      affects: [docs/stakeholders.md, docs/fault-lines.md]
+      notes: >-
+        Position of consumer organisations.
+    T2-04:
+      tier: T2
+      kind: stakeholder
+      label: "NVB — sitemap"
+      url: "https://www.nvb.nl/sitemap.xml"
+      affects: [docs/stakeholders.md, docs/netherlands.md]
+      notes: >-
+        Position of the Dutch banks. New addresses with psr, psd, betaal, fraude or spoof.

@@ -1,0 +1,317 @@
+# Document register — the SINGLE source of truth for every official document on the file.
+# sources/README.md is its *rendered* table (edit this YAML, then mirror the table; never the table alone).
+#
+# Field reference:
+#   id            stable institutional id (PE-CONS-…, COM-…, P9-TA-…, EBA-…, KST-…)
+#   title         quoted descriptive title
+#   body          institution: Commission | Council | Parliament | EESC | CoR | <Member State> | …
+#   date          ISO YYYY-MM-DD
+#   limite        bool — true for Council LIMITE documents
+#   url           authoritative URL (also: celex)
+#   mirror        public copy when the authoritative URL is restricted (LIMITE)
+#   register      Council register reference
+#   national_parliament  national-parliament record hosting a LIMITE text
+#   local / local_cover / local_annex / local_init / local_add1…  committed file path(s)
+#   access        omit = fully public; else cite-only | screenshot-only | not-public |
+#                 public-released | public-via-register | public-via-journalist | public-via-national-parliament
+#   lead_source   (`>-` block, optional) credit the lead that surfaced the document when it reached the
+#                 repo via something other than its own institutional feed (e.g. a T3 Bluesky tip): who/what
+#                 flagged it, the watchlist code, the tip URL + date, one clause on why it counts as the lead
+#   leading_service / mandatory_consultees / notes   prose context (notes is a `>-` block)
+
+documents:
+  # --- Adopted acts ---
+  - id: PE-CONS-73-2026
+    title: "PE-CONS 73/26 — Payment Services Regulation (PSR), 2023/0210 (COD)"
+    body: Parliament and Council
+    date: 2026-12-16
+    limite: false
+    url: https://data.consilium.europa.eu/doc/document/PE-73-2026-INIT/en/pdf
+    local: sources/adopted/PSR_pe-cons-73-26_2026-12-16.pdf
+    notes: >-
+      The signed text: 124 articles, 205 recitals, 1 annex. Not in the Official Journal on 31 December 2026, so no number and no dates. Text per subject in extracts/adopted/PSR_*.
+  - id: PE-CONS-72-2026
+    title: "PE-CONS 72/26 — third Payment Services Directive (PSD3), 2023/0209 (COD)"
+    body: Parliament and Council
+    date: 2026-12-16
+    limite: false
+    url: https://data.consilium.europa.eu/doc/document/PE-72-2026-INIT/en/pdf
+    local: sources/adopted/PSD3_pe-cons-72-26_2026-12-16.pdf
+    notes: >-
+      The signed text: 51 articles, 73 recitals, 2 annexes. Not in the Official Journal on 31 December 2026. Text per subject in extracts/adopted/PSD3_*.
+  # --- Current law ---
+  - id: DIR-2015-2366
+    title: "Directive (EU) 2015/2366 — PSD2"
+    body: Parliament and Council
+    date: 2015-11-25
+    limite: false
+    url: http://data.europa.eu/eli/dir/2015/2366/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015L2366
+    local: sources/prior-law/DIR-2015-2366_psd2_2015-11-25.pdf
+    notes: >-
+      Applies until PSD3 repeals it, 21 months after entry into force (Article 48 PSD3). All articles in extracts/prior-law/.
+  - id: DIR-2009-110
+    title: "Directive 2009/110/EC — second E-money Directive"
+    body: Parliament and Council
+    date: 2009-09-16
+    limite: false
+    url: http://data.europa.eu/eli/dir/2009/110/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0110
+    notes: >-
+      Repealed by PSD3 on the same day as PSD2. All articles in extracts/prior-law/.
+  - id: REG-2018-389
+    title: "Delegated Regulation (EU) 2018/389 — strong authentication and open banking interfaces"
+    body: Commission
+    date: 2017-11-27
+    limite: false
+    url: http://data.europa.eu/eli/reg_del/2018/389/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R0389
+    notes: >-
+      Technical standards under PSD2. To be replaced by standards under Article 97 PSR.
+  # --- Commission ---
+  - id: COM-2023-367
+    title: "COM(2023) 367 final — proposal for the PSR"
+    body: Commission
+    date: 2023-06-28
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52023PC0367
+    local: sources/commission/COM-2023-367_psr-proposal_2023-06-28.pdf
+    notes: >-
+      Text per subject in extracts/commission/COM-2023-367_*.
+  - id: COM-2023-366
+    title: "COM(2023) 366 final — proposal for PSD3"
+    body: Commission
+    date: 2023-06-28
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52023PC0366
+    local: sources/commission/COM-2023-366_psd3-proposal_2023-06-28.pdf
+    notes: >-
+      Text per subject in extracts/commission/COM-2023-366_*.
+  - id: SWD-2023-231
+    title: "SWD(2023) 231 — impact assessment for both proposals"
+    body: Commission
+    date: 2023-06-28
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52023SC0231
+  - id: SWD-2023-232
+    title: "SWD(2023) 232 — summary of the impact assessment"
+    body: Commission
+    date: 2023-06-28
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52023SC0232
+  - id: COM-2026-609
+    title: "COM(2026) 609 — opinion on the Council position, PSR"
+    body: Commission
+    date: 2026-11-03
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC0609
+    local: sources/commission/COM-2026-609_opinion-council-position-psr_2026-11-03.pdf
+    notes: >-
+      The Commission supports the Council position.
+  - id: COM-2026-610
+    title: "COM(2026) 610 — opinion on the Council position, PSD3"
+    body: Commission
+    date: 2026-11-03
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC0610
+    local: sources/commission/COM-2026-610_opinion-council-position-psd3_2026-11-03.pdf
+    notes: >-
+      The Commission supports the Council position.
+  # --- Council ---
+  - id: POS-14-2026
+    title: "Position (EU) No 14/2026 of the Council at first reading — PSR"
+    body: Council
+    date: 2026-10-29
+    limite: false
+    url: http://data.europa.eu/eli/C/2026/6165/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026AG0014(01)
+    notes: >-
+      Same operative text as the signed act. The statement of the reasons is 52026AG0014(02).
+  - id: POS-13-2026
+    title: "Position (EU) No 13/2026 of the Council at first reading — PSD3"
+    body: Council
+    date: 2026-10-29
+    limite: false
+    url: http://data.europa.eu/eli/C/2026/5934/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026AG0013(01)
+    notes: >-
+      Same operative text as the signed act. The statement of the reasons is 52026AG0013(02).
+  # --- Parliament ---
+  - id: P9-TA-2024-0298
+    title: "P9_TA(2024)0298 — first reading, PSR"
+    body: Parliament
+    date: 2024-04-23
+    limite: false
+    url: http://data.europa.eu/eli/C/2025/3725/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52024AP0298
+    notes: >-
+      Text per subject in extracts/parliament/P9-TA-2024-0298_*.
+  - id: P9-TA-2024-0297
+    title: "P9_TA(2024)0297 — first reading, PSD3"
+    body: Parliament
+    date: 2024-04-23
+    limite: false
+    url: http://data.europa.eu/eli/C/2025/3724/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52024AP0297
+    notes: >-
+      Text per subject in extracts/parliament/P9-TA-2024-0297_*.
+  - id: A10-0322-2026
+    title: "A10-0322/2026 — recommendation of ECON for the second reading, PSR"
+    body: Parliament
+    date: 2026-12-01
+    limite: false
+    url: https://www.europarl.europa.eu/doceo/document/A-10-2026-0322_EN.html
+    local: sources/parliament/A10-0322-2026_psr-recommendation_2026-12-01.pdf
+    notes: >-
+      Rapporteur René Repasi. Recommends to approve without changes.
+  - id: A10-0323-2026
+    title: "A10-0323/2026 — recommendation of ECON for the second reading, PSD3"
+    body: Parliament
+    date: 2026-12-01
+    limite: false
+    url: https://www.europarl.europa.eu/doceo/document/A-10-2026-0323_EN.html
+    local: sources/parliament/A10-0323-2026_psd3-recommendation_2026-12-01.pdf
+    notes: >-
+      Rapporteur Morten Løkkegaard. Recommends to approve without changes.
+  - id: A10-0322-2026-AM1
+    title: "A10-0322/1 — amendment to Article 60(2) PSR, not adopted"
+    body: Parliament
+    date: 2026-12-08
+    limite: false
+    local: sources/parliament/A10-0322-2026_amendment-1_2026-12-08.pdf
+    notes: >-
+      PE799.113, for the ESN Group. Text in extracts/parliament/A10-0322-2026_amendment-1.md.
+  - id: P10-TA-2026-0415
+    title: "P10_TA(2026)0415 — second reading, PSR"
+    body: Parliament
+    date: 2026-12-15
+    limite: false
+    url: https://www.europarl.europa.eu/doceo/document/TA-10-2026-0415_EN.html
+    local: sources/parliament/P10-TA-2026-0415_psr-second-reading_2026-12-15.pdf
+    notes: >-
+      Approves the Council position without changes.
+  - id: P10-TA-2026-0414
+    title: "P10_TA(2026)0414 — second reading, PSD3"
+    body: Parliament
+    date: 2026-12-15
+    limite: false
+    url: https://www.europarl.europa.eu/doceo/document/TA-10-2026-0414_EN.html
+    local: sources/parliament/P10-TA-2026-0414_psd3-second-reading_2026-12-15.pdf
+    notes: >-
+      Approves the Council position without changes.
+  - id: EP-PRESS-2026-12-15
+    title: "Press release on the approval by Parliament"
+    body: Parliament
+    date: 2026-12-15
+    limite: false
+    url: https://www.europarl.europa.eu/news/en/press-room/20261210IPR49330/
+  # --- Advisory ---
+  - id: EDPS-39-2023
+    title: "EDPS opinion 39/2023 on the PSR and PSD3"
+    body: EDPS
+    date: 2023-08-22
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52023XX01019
+  - id: EESC-ECO-2023
+    title: "EESC opinion on the payments package"
+    body: EESC
+    date: 2023-12-13
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52023AE3611
+  - id: ECB-CON-2024-13
+    title: "ECB opinion CON/2024/13"
+    body: ECB
+    date: 2024-04-30
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52024AB0013
+  - id: EDPB-ST-2-2024
+    title: "EDPB statement 2/2024 on the financial data access and payments package"
+    body: EDPB
+    date: 2024-05-23
+    limite: false
+    url: https://www.edpb.europa.eu/documents/reports-statements-and-letters/statement-22024-on-the-financial-data-access-and-payments_en
+    local: sources/advisory/EDPB_statement-2-2024_2024-05-23.pdf
+  - id: EBA-OP-2025-08
+    title: "EBA/Op/2025/08 — no-action letter on PSD2 and MiCA"
+    body: EBA
+    date: 2025-06-10
+    limite: false
+    url: https://www.eba.europa.eu/publications-and-media/press-releases/eba-publishes-no-action-letter-interplay-between-payment-services-directive-psd23-and-markets-crypto
+    notes: >-
+      Published on 10 June 2025, dated 2 June. How supervisors treat crypto companies that move e-money tokens.
+  - id: EBA-OP-2026-01
+    title: "EBA/OP/2026/01 — priorities at the end of the transition under the no-action letter"
+    body: EBA
+    date: 2026-02-12
+    limite: false
+    url: https://www.eba.europa.eu/publications-and-media/press-releases/eba-advises-national-authorities-actions-take-end-transition-period-under-its-no-action-letter
+    local: sources/advisory/EBA-OP-2026-01_no-action-letter-transition_2026-02-12.pdf
+    notes: >-
+      The grace period ended on 2 March 2026.
+  - id: EBA-REP-2026-18
+    title: "EBA Work Programme 2027"
+    body: EBA
+    date: "2026-09"
+    limite: false
+    url: https://www.eba.europa.eu/sites/default/files/2026-09/f6561915-4192-4d73-88ac-10f8bc09abca/EBA%20Work%20programme%202027.pdf
+    local: sources/advisory/EBA-REP-2026-18_work-programme-2027_2026-09.pdf
+    notes: >-
+      18 mandates for PSD3 and the PSR; first five in 2027. The day of publication is not given.
+  - id: EBA-SPEECH-2026-10-16
+    title: "Speech of the chair of the EBA, Payments Tomorrow Conference"
+    body: EBA
+    date: 2026-10-16
+    limite: false
+    url: https://www.eba.europa.eu/sites/default/files/2026-10/76bb7c6b-29df-4211-b827-2e6b35225067/Payments%20Tomorrow%20Conference%20speech.pdf
+    local: sources/advisory/EBA_speech-michaud_2026-10-16.pdf
+    notes: >-
+      Expects publication in December 2026 or January 2027 and announces a roadmap.
+  # --- Netherlands ---
+  - id: KST-22112-3763
+    title: "Kamerstuk 22112, 3763 — first position of the government (BNC-fiche)"
+    body: Netherlands
+    date: 2023-09-01
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-22112-3763.html
+  - id: KST-22112-3852
+    title: "Kamerstuk 22112, 3852 — answers to questions of Parliament"
+    body: Netherlands
+    date: 2023-12-28
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-22112-3852.html
+  - id: KST-21501-07-2125
+    title: "Kamerstuk 21501-07, 2125 — report on the Council of 19 and 20 June 2025"
+    body: Netherlands
+    date: 2025-06-30
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-21501-07-2125.html
+    notes: >-
+      Names the negotiation mandate of the Council on PSD3 and the PSR.
+  - id: KST-22112-4219
+    title: "Kamerstuk 22112, 4219 — letter on the political agreement"
+    body: Netherlands
+    date: 2025-12-09
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-22112-4219.html
+  - id: KST-27863-146
+    title: "Kamerstuk 27863, 146 — figures on bank helpdesk fraud in 2025"
+    body: Netherlands
+    date: 2026-06-29
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-27863-146.html
+  - id: STB-2026-182
+    title: "Stb. 2026, 182 — Wet chartaal betalingsverkeer"
+    body: Netherlands
+    date: 2026-05-20
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/stb-2026-182.html
+    notes: >-
+      National law on cash; not a transposition of PSD3.
+  - id: STB-2026-392
+    title: "Stb. 2026, 392 — entry into force of parts of that act"
+    body: Netherlands
+    date: 2026-11-11
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/stb-2026-392.html
+    notes: >-
+      Published on 20 November 2026.
