@@ -45,6 +45,7 @@ The repo deliberately separates three layers so that links stay stable over time
 - **[`docs/instruments/related-instruments.md`](docs/instruments/related-instruments.md)** — replaced, amended and related law.
 - **[`docs/reporting-standard.md`](docs/reporting-standard.md)** — how the status pages are written.
 - **[`sources/README.md`](sources/README.md)** — the document register.
+- **Dutch memo** (private; needs access) — [Memo PSD3 en PSR: stand van zaken 31 december 2026](https://claude.ai/artifact/WEusdG4sHBcPa3pyHSa2Vv)
 
 ---
 
